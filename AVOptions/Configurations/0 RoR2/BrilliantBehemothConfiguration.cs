@@ -14,7 +14,6 @@ namespace AVOptions.Configurations
         protected override void HandleEvent(object x, EventArgs args)
         {
             var enabled = ((ConfigEntry<bool>)x).Value;
-
         }
 
         protected override void SetBehavior()

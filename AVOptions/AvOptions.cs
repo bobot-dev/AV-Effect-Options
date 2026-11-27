@@ -1,11 +1,6 @@
-using System.Reflection;
 using System.Runtime.CompilerServices;
 using AVOptions.Configurations;
 using BepInEx;
-using HarmonyLib;
-using MonoMod.RuntimeDetour;
-using RoR2;
-using FlickerLight = On.RoR2.FlickerLight;
 
 namespace AVOptions
 {
