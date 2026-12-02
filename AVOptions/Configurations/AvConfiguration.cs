@@ -9,22 +9,31 @@ namespace AVOptions.Configurations
 
     static class Category
     {
-        public static readonly String FLICKERING = "FLICKERING/FLASHES";
+        public static readonly string FLICKERING = "Flickering/Flashing".ToUpper();
         
-        public static readonly String BASE_VFX = "VFX";
-        public static readonly String BASE_SFX = "SFX";
-        public static readonly String VOID_VFX = "SOTV VFX";
-        public static readonly String VOID_SFX = "SOTV SFX";
-        public static readonly String UNIT_EFFECTS = "Unit FX";
+        public static readonly string BASE_VFX = "VFX";
+        public static readonly string BASE_SFX = "SFX";
+        public static readonly string VOID_VFX = "SOTV VFX";
+        public static readonly string VOID_SFX = "SOTV SFX";
+        public static readonly string UNIT_EFFECTS = "Unit FX";
         
-        public static readonly String SOTS_VFX = "SOTS VFX";
-        public static readonly String SOTS_SFX = "SOTS SFX";
+        public static readonly string SOTS_VFX = "SOTS VFX";
+        public static readonly string SOTS_SFX = "SOTS SFX";
         
-        public static readonly String AC_VFX = "AC VFX";
-        public static readonly String AC_SFX = "AC SFX";
+        public static readonly string AC_VFX = "AC VFX";
+        public static readonly string AC_SFX = "AC SFX";
         
-        public static readonly String HC_VFX = "HC VFX";
-        public static readonly String HC_SFX = "HC SFX";
+        public static readonly string HC_VFX = "HC VFX";
+        public static readonly string HC_SFX = "HC SFX";
+    }
+    
+    static class Effective
+    {
+        public static readonly string Custom = "";
+        
+        public static readonly string Immediately = "\n\nEffective immediately";
+        public static readonly string NextActivation = "\n\nEffective upon next activation";
+        public static readonly string NextStage = "\n\nEffective upon next activation";
     }
 
     public abstract class AvConfiguration
@@ -35,12 +44,15 @@ namespace AVOptions.Configurations
         //static readonly RiskOfOptions s_riskOfOptions = RiskOfOptions.Instance;
         string _name;
 
-        protected AvConfiguration(ConfigFile configFile, string category, string key, string description, bool defaultSetting = true, bool needsEffectCatalog = false)
+        protected AvConfiguration(ConfigFile configFile, string category, string effective, string key, string description, bool defaultSetting = true, bool needsEffectCatalog = false)
         {
             _name = $"c.t.a.c.{GetType().Name}";
             _logger = Logger.CreateLogSource(_name);
             try
             {
+                description = $"{description}{effective}";
+                
+                
                 _configEntry = configFile.Bind(category, key, defaultSetting, description);
 
 

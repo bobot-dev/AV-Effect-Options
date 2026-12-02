@@ -14,10 +14,14 @@ Intended for headed client-side installations. [Should] have no effect on headle
 
 ### Currently configurable
 
+
+- Barrier's bubble
+- Bombardment Drone's lightning
 - Blast Shower's effects
 - Blue/Gold portals' light
 - Brainstalks' screen effect
 - Brilliant Behemoth's explosion
+- Eclipse Lite splash effect
 - Elusive Antlers' orb spawn sound
 - Faraday Spur's jump explosion and passive electric sound when charged
 - Firework's trails
@@ -27,9 +31,12 @@ Intended for headed client-side installations. [Should] have no effect on headle
 - Kjaro's Band tornado
 - Little Disciple's sounds
 - Molten Perferator's fireballs
+- Oddly-shaped Opal's bubble
 - Runald's Band explosion
 - Plasma Shrimp AV effects
+- Safer Spaces' bubble
 - Shatterspleen's explosion
+- Shield overlay
 - Shuriken's spawn sound
 - Stained Scimitar's spawn and idle loop sounds
 - Spinel Tonic's screen effect
@@ -39,9 +46,12 @@ Intended for headed client-side installations. [Should] have no effect on headle
 - Wandering Vagrant's death explosion
 - Weeping Fungus' effects
 - Will-o'-the-Wisp explosion
+- The post-processing during The Wake Event
+- The post-processing during Major Catastrophes
 - Speed and Intensity of (most) flickering lights in the game
 - Intensity of allies and enemies heal flash effect
 - Intensity of allies and enemies damage flash effect
+- Speed of the shock debuff visuals
 
 ## Configuring
 

@@ -6,7 +6,7 @@ using UnityEngine.AddressableAssets;
 
 namespace AVOptions.Configurations
 {
-    public class ViendAudioConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.UNIT_EFFECTS, "Viend Sprint/Jump SFX", "Enable run/jump sound effects\nRequires new level/run to take effect", true)
+    public class ViendAudioConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.UNIT_EFFECTS, Effective.Custom, "Viend Sprint/Jump SFX", "Enable run/jump sound effects\nRequires new level/run to take effect", true)
     {
 
         SprintEffectController _sprintEffectController;

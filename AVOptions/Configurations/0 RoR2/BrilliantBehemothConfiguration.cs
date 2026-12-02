@@ -9,7 +9,7 @@ using UnityEngine.AddressableAssets;
 
 namespace AVOptions.Configurations
 {
-    public class BrilliantBehemothConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.BASE_VFX, "Brilliant Behemoth", "Behemoth explosion.\n\nEffective immediately")
+    public class BrilliantBehemothConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.BASE_VFX, Effective.Immediately, "Brilliant Behemoth", "Behemoth explosion.")
     {
         protected override void HandleEvent(object x, EventArgs args)
         {

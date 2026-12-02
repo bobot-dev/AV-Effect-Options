@@ -13,18 +13,11 @@ namespace AVOptions.Configurations
 
     
     
-    public class GhostBladeConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.HC_SFX, "Stained Scimitar", Description)
+    public class GhostBladeConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.HC_SFX, Effective.Immediately, "Stained Scimitar", "Enables Stained Scimitar's projectile sounds.")
     {
 
         static ProjectileController s_projectileController;
         static LoopSoundDef s_flightSoundLoop;
-        
-        const string Description =
-            """
-            Enables Stained Scimitar's sounds.
-
-            Toggle: Effective immediately
-            """;
         
         protected override void HandleEvent(object x, EventArgs args)
         {

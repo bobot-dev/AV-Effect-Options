@@ -4,7 +4,7 @@ using System;
 
 namespace AVOptions.Configurations
 {
-    public class PlasmaShrimpConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.VOID_SFX, "Plasma Shrimp Sounds", "Sounds like bowling!.\n\nEffective immediately", true, true)
+    public class PlasmaShrimpConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.VOID_SFX, Effective.Immediately, "Plasma Shrimp Sounds", "Sounds like bowling!.", true, true)
     {
         static EffectDef s_effectDef;
 

@@ -7,7 +7,7 @@ using UnityEngine.AddressableAssets;
 
 namespace AVOptions.Configurations
 {
-    public class FireworkTailConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.BASE_VFX, "Fireworks Tails", "Fireworks normally have tails.\n\nEffective immediately")
+    public class FireworkTailConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.BASE_VFX, Effective.Immediately, "Fireworks Tails", "Fireworks normally have tails.")
     {
 
         static TrailRenderer s_trailRenderer;

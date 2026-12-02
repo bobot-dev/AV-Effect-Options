@@ -7,15 +7,17 @@ using UnityEngine.AddressableAssets;
 
 namespace AVOptions.Configurations
 {
-    public class WungusAudioConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.VOID_SFX, "Weeping Fungus Sound", Description)
+    public class WungusAudioConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.VOID_SFX, Effective.Custom, "Weeping Fungus Sound", Description)
     {
         LoopSoundPlayer MushroomVoidAudio;
 
-        const String Description =
-@"Enables Weeping Fungus sound effects. 
+        const string Description =
+            """
+            Enables Weeping Fungus sound effects. 
 
-Disable: Effective immediately
-Enable: Effective on next level";
+            Disable: Effective immediately
+            Enable: Effective on next level
+            """;
 
         protected override void HandleEvent(object x, EventArgs args) => MushroomVoidAudio.enabled = ((ConfigEntry<bool>)x).Value;
 

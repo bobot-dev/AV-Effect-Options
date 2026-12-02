@@ -24,9 +24,12 @@ namespace AVOptions
                 ModSettingsManager.AddOption(new IntSliderOption(value, new IntSliderConfig() { min = 0, max = 100, formatString = "{0}%"}));
         }
 
-        static void Add(ConfigEntry<bool> value)
+        static CheckBoxOption Add(ConfigEntry<bool> value)
         {
-            ModSettingsManager.AddOption(new CheckBoxOption(value));
+            var option = new CheckBoxOption(value);
+            ModSettingsManager.AddOption(option);
+            
+            return option;
         }
 
         public static void Configure()

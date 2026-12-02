@@ -7,16 +7,10 @@ using UnityEngine.AddressableAssets;
 
 namespace AVOptions.Configurations
 {
-    public class BlastShowerConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.BASE_VFX, "Blast Shower", Description)
+    public class BlastShowerConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.BASE_VFX, Effective.Immediately, "Blast Shower", "Enables Blast Shower's effects.")
     {
         static Transform s_cleanseTransform;
         static EffectComponent s_effectComponent;
-
-        const string Description = """
-                                   Enables Blast Shower's effects.
-
-                                   Effective immediately
-                                   """;
 
         protected override void HandleEvent(object x, EventArgs args)
         {

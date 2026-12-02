@@ -1,3 +1,18 @@
+**3.1.0**
+- Added toggle for Bombardment Drone lightning
+- Added toggle for Oddly-shaped Opal bubble
+- Added toggle for Barrier bubble
+- Added toggle for Shield overlay
+- Added toggle for Safer Spaces bubble
+- Added toggle for Eclipse Lite splash
+- Added toggle for the post-processing during The Wake Event
+- Added toggle for the post-processing during Major Catastrophes
+- Added speed slider for shock visuals
+- Made descriptions more consistent
+
+**3.0.1**
+- Fixed Weeping Fungus Visuals Toggle
+
 **3.0.0**
 
 - Updated to Hallow Concepts

@@ -62,7 +62,7 @@
  
 
  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
-   <Exec Command="copy /Y &quot;$(TargetPath)&quot; &quot;C:\Users\user\AppData\Roaming\com.kesomannen.gale\riskofrain2\profiles\modding\BepInEx\plugins\Bobot-Bobots_AV_Effect_Options&#xA;copy /Y &quot;$(TargetPath)&quot; &quot;$(ProjectDir)\..\build\package\plugins\AVOptions&quot;" />
+   <Exec Command="copy /Y &quot;$(TargetPath)&quot; &quot;C:\Users\user\AppData\Roaming\com.kesomannen.gale\riskofrain2\profiles\modding\BepInEx\plugins\Bobot-Bobots_AV_Effect_Options\AVOptions&quot;&#xA;copy /Y &quot;$(TargetPath)&quot; &quot;$(ProjectDir)\..\build\package\plugins\AVOptions&quot;&#xA;copy /Y &quot;$(ProjectDir)\..\CHANGELOG.md&quot; &quot;$(ProjectDir)\..\build\package\CHANGELOG.md&quot;&#xA;copy /Y &quot;$(ProjectDir)\..\manifest.json&quot; &quot;$(ProjectDir)\..\build\package\manifest.json&quot;&#xA;copy /Y &quot;$(ProjectDir)\..\README.md&quot; &quot;$(ProjectDir)\..\build\package\README.md&quot;" />
  </Target>
 
 </Project>

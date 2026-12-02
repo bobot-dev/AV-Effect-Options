@@ -6,7 +6,7 @@ using IncreaseDamageOnMultiKillItemDisplayUpdater = RoR2.IncreaseDamageOnMultiKi
 
 namespace AVOptions.Configurations
 {
-    public class ChransionConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.SOTS_SFX, "Chronic Expansion Beep", "Chronic Expansion beeping and text flashing")
+    public class ChransionConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.SOTS_SFX, Effective.Immediately, "Chronic Expansion Beep", "Chronic Expansion beeping and text flashing")
     {
 
         static IncreaseDamageOnMultiKillItemDisplayUpdater s_displayUpdater;
