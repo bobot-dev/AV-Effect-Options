@@ -8,7 +8,7 @@ using UnityEngine.AddressableAssets;
 
 namespace AVOptions.Configurations
 {
-    public class RunaldsVisualConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.BASE_VFX, Effective.Immediately, "Runalds Band", "Enables Runald's Band's ice explosion.")
+    public class RunaldsVisualConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.VFX, Effective.Immediately, "Runalds Band", "Enables Runald's Band's ice explosion.")
     {
 
         static EffectComponent s_effectComponent;

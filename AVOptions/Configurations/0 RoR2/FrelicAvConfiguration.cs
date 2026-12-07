@@ -1,77 +1,157 @@
-﻿using BepInEx.Configuration;
+﻿using System;
+using BepInEx.Configuration;
 using BepInEx.Logging;
 using RoR2;
 using System.Reflection;
+using Mono.Cecil.Cil;
+using MonoMod.Cil;
+using MonoMod.Utils;
 using UnityEngine;
 
 namespace AVOptions.Configurations
 {
-    public class FrelicAvConfiguration
+    public class FrelicParticlesConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.VFX, Effective.Immediately, "Frost Relic Particles", Description)
     {
-        //private readonly RiskOfOptions _riskOfOptions = RiskOfOptions.Instance;
-        private protected ManualLogSource _logger;
+        const string Description =
+            """
+            Enables the chunk and ring effects of Frost Relic.
+            Does not affect the spherical area effect that indicates the item's area of effect, or the floating ice crystal that follows characters with the Frost Relic item.
+            """;
+        
+        protected override void HandleEvent(object x, EventArgs args) { }
 
-        readonly ConfigEntry<bool> _soundEnabled;
-        readonly ConfigEntry<bool> _fovEnabled;
-        readonly ConfigEntry<bool> _particlesEnabled;
-
-        readonly FieldInfo _icicleAuraAimRequest;
-
-        internal FrelicAvConfiguration(ConfigFile configFile)
+        protected override void SetBehavior()
         {
-            _logger = BepInEx.Logging.Logger.CreateLogSource($"c.t.a.c.{GetType().Name}");
-
-            var fovDesc = "Enables the temporary FOV change that Frost Relic's on-kill proc gives. " +
-                "Does not affect the particle effects (see the Frost Relic Particles option)." +
-                "\n\nEffective immediately";
-            _fovEnabled = configFile.Bind(Category.BASE_VFX, "Frost Relic FOV", true, fovDesc);
-
-            var particleDesc = "Enables the chunk and ring effects of Frost Relic. " +
-                "Does not affect the spherical area effect that indicates the item's area of effect, or the floating ice crystal that follows characters with the Frost Relic item." +
-                "\n\nEffective immediately";
-            _particlesEnabled = configFile.Bind(Category.BASE_VFX, "Frost Relic Particles", true, particleDesc);
-
-            _soundEnabled = configFile.Bind(Category.BASE_SFX, "Frost Relic Sound", true, "Enables the sound effects of Frost Relic's on-kill proc.\n\nEffective immediately");
-
-            var bindingFlags = BindingFlags.NonPublic | BindingFlags.Instance;
-            _icicleAuraAimRequest = typeof(IcicleAuraController).GetField("aimRequest", bindingFlags);
-
-            On.RoR2.IcicleAuraController.OnIcicleGained += FrelicGainedEventHandler;
-            On.RoR2.IcicleAuraController.OnIciclesActivated += FrelicActivationEventHandler;
-
-            AVOptions.RiskOfOptions.AddOption(_fovEnabled);
-            AVOptions.RiskOfOptions.AddOption(_particlesEnabled);
-            AVOptions.RiskOfOptions.AddOption(_soundEnabled);
-
-            _logger.LogDebug("Configuration completed.");
+            IL.RoR2.IcicleAuraController.OnIcicleGained += IcicleAuraControllerOnOnIcicleGained;
+            IL.RoR2.IcicleAuraController.OnIciclesActivated += IcicleAuraControllerOnIciclesActivated;
         }
-
-        void FrelicActivationEventHandler(On.RoR2.IcicleAuraController.orig_OnIciclesActivated _, IcicleAuraController self)
+        void IcicleAuraControllerOnOnIcicleGained(ILContext il)
         {
-            if (_soundEnabled.Value)
-                Util.PlaySound("Play_item_proc_icicle", self.gameObject);
-
-            if (_fovEnabled.Value)
+            var c = new ILCursor(il);
+            var label = c.DefineLabel();
+            
+            if (!c.TryGotoNext(MoveType.Before, 
+                    x => x.MatchLdarg(0),
+                    x => x.MatchLdfld<RoR2.IcicleAuraController>(nameof(RoR2.IcicleAuraController.procParticles))
+                ))
             {
-                var ctp = self.owner.GetComponent<CameraTargetParams>();
-                if (ctp) _icicleAuraAimRequest.SetValue(self, ctp.RequestAimType(CameraTargetParams.AimType.Aura));
+                _logger.LogWarning("FrelicParticlesConfiguration.IcicleAuraControllerOnOnIcicleGained procParticles TryGotoNext failed");
+                return;
             }
 
-            foreach (ParticleSystem part in self.auraParticles)
-                if (_particlesEnabled.Value | part.name == "Area")
-                {
-                    var main = part.main;
-                    main.loop = true;
-                    part.Play();
-                }
+            c.EmitDelegate(() => _configEntry.Value);
+            c.Emit(OpCodes.Brfalse, label);
+            
+            if (!c.TryGotoNext(MoveType.Before, x => x.MatchRet()))
+            {
+                _logger.LogWarning("FrelicParticlesConfiguration.IcicleAuraControllerOnOnIcicleGained ret TryGotoNext failed");
+                return;
+            }
+            
+            c.MarkLabel(label);
         }
-
-        void FrelicGainedEventHandler(On.RoR2.IcicleAuraController.orig_OnIcicleGained orig, IcicleAuraController self)
+        
+        void IcicleAuraControllerOnIciclesActivated(ILContext il)
         {
-            foreach (ParticleSystem part in self.procParticles)
-                if (_particlesEnabled.Value | part.name == "Area")
-                    part.Play();
-        }
+            var c = new ILCursor(il);
+            var label = c.DefineLabel();
+            var stupidLabel = c.DefineLabel();
+            
+            if (!c.TryGotoNext(MoveType.Before, 
+                    x => x.MatchLdloca(out _),
+                    x => x.MatchLdcI4(1),
+                    x => x.MatchCallOrCallvirt<ParticleSystem.MainModule>("set_loop")
+                ))
+            {
+                _logger.LogWarning("FrelicParticlesConfiguration.IcicleAuraControllerOnIciclesActivated set_loop TryGotoNext failed");
+                return;
+            }
 
+            c.Emit(OpCodes.Dup);
+            c.EmitDelegate<Func<ParticleSystem, bool>>((part) => _configEntry.Value || part.name == "Area");
+
+            c.Emit(OpCodes.Brtrue, stupidLabel);
+
+            c.Emit(OpCodes.Pop);
+            
+            c.Emit(OpCodes.Br, label);
+            c.MarkLabel(stupidLabel);
+            
+            if (!c.TryGotoNext(MoveType.After, 
+                    x => x.MatchCallOrCallvirt<ParticleSystem>(nameof(ParticleSystem.Play))
+                ))
+            {
+                _logger.LogWarning("FrelicParticlesConfiguration.IcicleAuraControllerOnIciclesActivated ParticleSystem.Play TryGotoNext failed");
+                return;
+            }
+            
+            c.MarkLabel(label);
+        }
+    }
+    
+    public class FrelicSoundConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.SFX, Effective.Immediately, "Frost Relic Sound", "Enables the sound effects of Frost Relic's on-kill proc.")
+    {
+        protected override void HandleEvent(object x, EventArgs args) { }
+
+        protected override void SetBehavior()
+        {
+            IL.RoR2.IcicleAuraController.OnIciclesActivated += IcicleAuraControllerOnIciclesActivated;
+        }
+        void IcicleAuraControllerOnIciclesActivated(ILContext il)
+        {
+            var c = new ILCursor(il);
+            var label = c.DefineLabel();
+            
+            if (!c.TryGotoNext(MoveType.Before, 
+                    x => x.MatchLdstr("Play_item_proc_icicle")
+                ))
+            {
+                _logger.LogWarning("FrelicSoundConfiguration.IcicleAuraControllerOnIciclesActivated Play_item_proc_icicle TryGotoNext failed");
+                return;
+            }
+
+            
+            c.EmitDelegate(() => _configEntry.Value);
+            c.Emit(OpCodes.Brfalse, label);
+            
+            if (!c.TryGotoNext(MoveType.After, 
+                    x => x.MatchCallOrCallvirt(typeof(Util), nameof(Util.PlaySound)),
+                    x => x.MatchPop()
+                ))
+            {
+                _logger.LogWarning("FrelicSoundConfiguration.IcicleAuraControllerOnIciclesActivated PlaySound TryGotoNext failed");
+                return;
+            }
+            
+            c.MarkLabel(label);
+        }
+    }
+    
+    public class FrelicFOVConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.VFX, Effective.Immediately, "Frost Relic FOV", "Enables the temporary FOV change that Frost Relic's on-kill proc gives.")
+    {
+        protected override void HandleEvent(object x, EventArgs args) { }
+
+        protected override void SetBehavior()
+        {
+            IL.RoR2.IcicleAuraController.OnIciclesActivated += IcicleAuraControllerOnIciclesActivated;
+        }
+        void IcicleAuraControllerOnIciclesActivated(ILContext il)
+        {
+            var c = new ILCursor(il);
+            ILLabel label = null;
+            
+
+            if (!c.TryGotoNext(MoveType.After, 
+                    x => x.MatchCallOrCallvirt<UnityEngine.Object>("op_Implicit"),
+                    x => x.MatchBrfalse(out label)
+                ))
+            {
+                _logger.LogWarning("FrelicFOVConfiguration.IcicleAuraControllerOnIciclesActivated op_Implicit TryGotoNext failed");
+                return;
+            }
+            
+            c.EmitDelegate(() => _configEntry.Value);
+            c.Emit(OpCodes.Brfalse, label);
+        }
     }
 }

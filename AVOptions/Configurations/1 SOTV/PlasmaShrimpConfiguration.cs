@@ -4,7 +4,7 @@ using System;
 
 namespace AVOptions.Configurations
 {
-    public class PlasmaShrimpConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.VOID_SFX, Effective.Immediately, "Plasma Shrimp Sounds", "Sounds like bowling!.", true, true)
+    public class PlasmaShrimpAudioConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.SOTV_SFX, Effective.Immediately, "Plasma Shrimp Sounds", "Sounds like bowling!.", true, true)
     {
         static EffectDef s_effectDef;
 
@@ -21,6 +21,23 @@ namespace AVOptions.Configurations
             s_effectDef = EffectCatalog.GetEffectDef(effectIndex);
             
             s_effectDef.spawnSoundEventName = _configEntry.Value ? "Play_item_void_critGlasses" : string.Empty;
+        }
+    }
+    
+    public class PlasmaShrimpVisualConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.SOTV_VFX, Effective.Immediately, "Plasma Shrimp Orbs", "It's the missiles that shoot out.")
+    {
+        static EffectDef s_effectDef;
+
+        protected override void HandleEvent(object x, EventArgs args) { }
+
+        protected override void SetBehavior()
+        {
+            On.RoR2.Orbs.MissileVoidOrb.GetOrbEffect += (orig, self) =>
+            {
+                var orb = orig(self);
+
+                return _configEntry.Value ? orb : null;
+            };
         }
     }
 }

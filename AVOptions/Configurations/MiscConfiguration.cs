@@ -34,7 +34,7 @@ namespace AVOptions.Configurations
             _logger = BepInEx.Logging.Logger.CreateLogSource($"c.t.a.c.{GetType().Name}");
 
 
-            _shockOverlaySpeed = configFile.Bind(Category.FLICKERING, "Shock Effect Speed", 100, "Controls the speed of the electric overlay and overhead effect from the shock and red shock effects.\n\nEffective upon next activation");
+            _shockOverlaySpeed = configFile.Bind(AvConfiguration.GetCategoryString(Category.FLICKERING), "Shock Effect Speed", 100, "Controls the speed of the electric overlay and overhead effect from the shock and red shock effects.\n\nEffective upon next activation");
             RiskOfOptions.AddSliderOption(_shockOverlaySpeed);
 
             _logger.LogDebug("Configuration completed.");

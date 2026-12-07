@@ -1,3 +1,9 @@
+**3.1.1**
+- Moved HC VFX to before HC SFX to be consistent with the other options
+- Fixed The Wake Post Processing being enabled caused the post processing effects to be more intense than intended
+- Fixed The Wake Post Processing being enabled caused the post processing effects to never go away
+- Risk Of Options settings are now sorted alphabetically
+
 **3.1.0**
 - Added toggle for Bombardment Drone lightning
 - Added toggle for Oddly-shaped Opal bubble

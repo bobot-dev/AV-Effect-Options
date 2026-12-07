@@ -5,7 +5,7 @@ using UnityEngine.AddressableAssets;
 
 namespace AVOptions.Configurations
 {
-    public class IdpVisualConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.BASE_VFX, Effective.Custom, "Interstellar Desk Plant Vfx", Description)
+    public class IdpVisualConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.VFX, Effective.Custom, "Interstellar Desk Plant Vfx", Description)
     {
         const string Description =
             """

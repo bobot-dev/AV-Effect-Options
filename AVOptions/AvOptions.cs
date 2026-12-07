@@ -1,6 +1,9 @@
+using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using AVOptions.Configurations;
 using BepInEx;
+using BepInEx.Configuration;
 
 namespace AVOptions
 {
@@ -10,8 +13,8 @@ namespace AVOptions
     public sealed class AvOptions : BaseUnityPlugin
     {
         public static AvOptions Instance;
-        
-        //sticky bomb, molten perf, wisp, gas, spleen
+        public static List<ConfigThing> options = new List<ConfigThing>();
+        public static Dictionary<string, ConfigEntry<bool>> configEntries = new Dictionary<string, ConfigEntry<bool>>();
 
         [MethodImpl(768)]
         [System.Diagnostics.CodeAnalysis.SuppressMessage("CodeQuality", "IDE0051:Remove unused private members", Justification = "RoR2 Mod Lifecycle Method")]
@@ -33,7 +36,10 @@ namespace AVOptions
                 PrefabConfigurer.BindVfx("KillEliteFrenzy/NoCooldownEffect", "Brainstalks", $"Enables Brainstalks' screen effect. {Effective.NextActivation}");
 
                 new FireworkTailConfiguration(Config);
-                new FrelicAvConfiguration(Config);
+                
+                new FrelicParticlesConfiguration(Config);
+                new FrelicSoundConfiguration(Config);
+                new FrelicFOVConfiguration(Config);
 
                 PrefabConfigurer.BindVfx("IgniteOnKill/IgniteExplosionVFX", "Gasoline", $"Enables Gasoline's explosion{Effective.Immediately}");
 
@@ -53,7 +59,7 @@ namespace AVOptions
                 
                 PrefabConfigurer.BindVfx("FireballsOnHit/FireMeatBallGhost", "Molten Perforator Fireballs", $"Enables the Molten Perforator fireballs.{Effective.Immediately}");
 
-                PrefabConfigurer.BindVfx("BleedOnHitAndExplode/BleedOnHitAndExplode_Explosion", $"Shatterspleen", $"Enables Shatterspleen's explosion.{Effective.Immediately}");
+                PrefabConfigurer.BindVfx("BleedOnHitAndExplode/BleedOnHitAndExplode_Explosion", "Shatterspleen", $"Enables Shatterspleen's explosion.{Effective.Immediately}");
                 PrefabConfigurer.BindVfx("Tonic/TonicBuffEffect", "Spinel Tonic", $"Enables Spinel Tonic's screen effect. {Effective.NextActivation}");
                 PrefabConfigurer.BindVfx("StickyBomb/StickyBombGhost", "Sticky Bomb Bombs", $"Enables Sticky Bomb's bombs.{Effective.Immediately}");
                 PrefabConfigurer.BindVfx("StickyBomb/BehemothVFX", "Sticky Bomb Explosion", $"Enables Sticky Bomb's explosion.{Effective.Immediately}");
@@ -61,12 +67,12 @@ namespace AVOptions
                 PrefabConfigurer.BindVfx("ExplodeOnDeath/WilloWispExplosion", "Will-o-the-Wisp", $"Enables Will o' the Wisp's explosion.{Effective.Immediately}");
                 
                 #endregion
-
                 
                 #region SOTV
 
-                new PlasmaShrimpConfiguration(Config);
-                PrefabConfigurer.BindVoidVfx("MissileVoid/MissileVoidOrbEffect", "Plasma Shrimp Orbs", $"It's the missiles that shoot out.{Effective.Immediately}");
+                new PlasmaShrimpVisualConfiguration(Config);
+                new PlasmaShrimpAudioConfiguration(Config);
+                //PrefabConfigurer.BindVoidVfx("MissileVoid/MissileVoidOrbEffect", "Plasma Shrimp Orbs", $"It's the missiles that shoot out.{Effective.Immediately}");
                 
                 new ShurikenConfiguration(Config);
                 
@@ -94,27 +100,30 @@ namespace AVOptions
                 
                 #region HC
                 
-                new GhostBladeConfiguration(Config);
                 new TheWakeConfiguration(Config);
                 new MajorCatastropheConfiguration(Config);
+                new GhostBladeConfiguration(Config);
                 
                 #endregion
 
-                
-                new FlickerConfiguration(Config);
-                new DamageFlashConfiguration(Config);
+                PrefabConfigurer.BindAsset(Category.UNIT_FX, "Base/Titan/TitanDeathEffect", "Titan Death", $"Enables Stone Titan's on-death explosion. Disabling will cause Stone Titans to disappear on death instead of creating a corpse.");
 
-
-                PrefabConfigurer.BindAsset(Category.UNIT_EFFECTS, "Base/Titan/TitanDeathEffect", "Titan Death", $"Enables Stone Titan's on-death explosion. Disabling will cause Stone Titans to disappear on death instead of creating a corpse.");
-
-                PrefabConfigurer.BindAsset(Category.UNIT_EFFECTS, "Base/Vagrant/VagrantDeathExplosion", "Wandering Vagrant Death", $"Enables Wandering Vagrant's on-death explosion. Disabling will cause Wandering Vagrants to disappear on death instead of creating a corpse.");
+                PrefabConfigurer.BindAsset(Category.UNIT_FX, "Base/Vagrant/VagrantDeathExplosion", "Wandering Vagrant Death", $"Enables Wandering Vagrant's on-death explosion. Disabling will cause Wandering Vagrants to disappear on death instead of creating a corpse.");
 
                 new ViendAudioConfiguration(Config);
                 
                 new BombardmentDroneConfiguration(Config);
                 
-                new MiscConfiguration(Config);
+                
 
+
+                SetupRiskOfOptions();
+                
+                new FlickerConfiguration(Config);
+                new DamageFlashConfiguration(Config);
+                new MiscConfiguration(Config);
+                
+                options.Clear();
             }
             catch (ConfigurationException e)
             {
@@ -123,8 +132,26 @@ namespace AVOptions
             }
 
             Logger.LogInfo("Finished!");
-
         }
 
+        void SetupRiskOfOptions()
+        {
+            foreach (var option in options.OrderBy(x => x.category).ThenBy(x => x.name))
+            {
+                RiskOfOptions.AddOption(configEntries[option.name]);
+            }
+        }
+
+        public struct ConfigThing
+        {
+            public Category category;
+            public string name;
+
+            public ConfigThing(string name, Category category)
+            {
+                this.name = name;
+                this.category = category;
+            }
+        }
     }
 }

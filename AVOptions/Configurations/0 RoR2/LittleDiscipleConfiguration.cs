@@ -9,7 +9,7 @@ using UnityEngine.AddressableAssets;
 
 namespace AVOptions.Configurations
 {
-    public class LittleDiscipleConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.BASE_SFX, Effective.Immediately, "Little Disciple Sounds", 
+    public class LittleDiscipleConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.SFX, Effective.Immediately, "Little Disciple Sounds", 
         "Laughing sound when the Little Disciple wisps spawn and its impact sound.", true, true)
     {
         static AkEvent[] s_events;

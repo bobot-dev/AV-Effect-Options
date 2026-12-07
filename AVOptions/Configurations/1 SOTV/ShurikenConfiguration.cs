@@ -7,7 +7,7 @@ using UnityEngine.AddressableAssets;
 namespace AVOptions.Configurations
 {
 
-    public class ShurikenConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.VOID_SFX, Effective.Immediately, "Shuriken Spawn Sound", "for wife.")
+    public class ShurikenConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.SOTV_SFX, Effective.Immediately, "Shuriken Spawn Sound", "for wife.")
     {
         static ProjectileController s_projectileController;
         static ProjectileSingleTargetImpact s_projectileSingleTargetImpact;

@@ -5,7 +5,7 @@ using UnityEngine.AddressableAssets;
 
 namespace AVOptions.Configurations
 {
-    public class KjaroVisualConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.BASE_VFX, Effective.Immediately, "Kjaros Band", "Enables Kjaro's Band's fire tornado.")
+    public class KjaroVisualConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.VFX, Effective.Immediately, "Kjaros Band", "Enables Kjaro's Band's fire tornado.")
     {
         static GameObject s_smoke;
         static GameObject s_tornadoMeshCore;

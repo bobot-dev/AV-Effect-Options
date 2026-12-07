@@ -7,7 +7,7 @@ using UnityEngine.AddressableAssets;
 
 namespace AVOptions.Configurations
 {
-    public class RoseBucklerConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.BASE_SFX, Effective.Immediately, "Rose Buckler SFX", "Buckler noise when you start sprinting.")
+    public class RoseBucklerConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.SFX, Effective.Immediately, "Rose Buckler SFX", "Buckler noise when you start sprinting.")
     {
 
         static AkEvent s_event;

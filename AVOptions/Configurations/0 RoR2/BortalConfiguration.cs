@@ -8,7 +8,7 @@ using UnityEngine.Rendering.PostProcessing;
 
 namespace AVOptions.Configurations
 {
-    public class BortalConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.BASE_VFX, Effective.NextStage, "Blue Portal Glow", "Bortal is too bright.")
+    public class BortalConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.VFX, Effective.NextStage, "Blue Portal Glow", "Bortal is too bright.")
     {
 
         Light _light;

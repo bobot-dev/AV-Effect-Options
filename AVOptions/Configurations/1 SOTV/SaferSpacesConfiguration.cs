@@ -11,7 +11,7 @@ using UnityEngine.AddressableAssets;
 
 namespace AVOptions.Configurations
 {
-    public class SaferSpacesConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.VOID_VFX, Effective.Custom, 
+    public class SaferSpacesConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.SOTV_VFX, Effective.Custom, 
         "Safer Spaces Bubble", "Enables Safer Spaces' bubble effect.\n\nEffective somewhere between immediately and in like 10 seconds")
     {
         protected override void HandleEvent(object x, EventArgs args) { }

@@ -11,7 +11,7 @@ using UnityEngine.AddressableAssets;
 
 namespace AVOptions.Configurations
 {
-    public class BarrierConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.BASE_VFX, Effective.Custom, 
+    public class BarrierConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.VFX, Effective.Custom, 
         "Barrier Bubble", "Enables the bubble effect when you have barrier.\n\nEffective somewhere between immediately and in like 10 seconds")
     {
         protected override void HandleEvent(object x, EventArgs args) { }

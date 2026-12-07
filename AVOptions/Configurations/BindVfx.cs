@@ -11,6 +11,6 @@ public class BindVfx : MonoBehaviour
 
     void OnEnable()
     {
-        gameObject.SetActive(PrefabConfigurer.configEntries[configKey].Value);
+        gameObject.SetActive(AvOptions.configEntries[configKey].Value);
     }
 }

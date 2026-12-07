@@ -10,7 +10,6 @@ namespace AVOptions.Configurations
 {
     public class FlickerConfiguration
     {
-        //private readonly RiskOfOptions _riskOfOptions = RiskOfOptions.Instance;
         private protected ManualLogSource _logger;
         
         readonly ConfigEntry<int> _flickerIntensitySlider;
@@ -20,10 +19,10 @@ namespace AVOptions.Configurations
         {
             _logger = BepInEx.Logging.Logger.CreateLogSource($"c.t.a.c.{GetType().Name}");
             
-            _flickerIntensitySlider = configFile.Bind(Category.FLICKERING, "Flickering Light Intensity", 100, "Controls the intensity of (most) flickering lights.\n\nEffective immediately");
+            _flickerIntensitySlider = configFile.Bind(AvConfiguration.GetCategoryString(Category.FLICKERING), "Flickering Light Intensity", 100, "Controls the intensity of (most) flickering lights.\n\nEffective immediately");
             RiskOfOptions.AddSliderOption(_flickerIntensitySlider);
             
-            _flickerSpeedSlider = configFile.Bind(Category.FLICKERING, "Flickering Light Speed", 100, "Controls the speed of (most) flickering lights.\n\nEffective immediately");
+            _flickerSpeedSlider = configFile.Bind(AvConfiguration.GetCategoryString(Category.FLICKERING), "Flickering Light Speed", 100, "Controls the speed of (most) flickering lights.\n\nEffective immediately");
             RiskOfOptions.AddSliderOption(_flickerSpeedSlider);
             
             IL.RoR2.FlickerLight.Update += FlickerLightOnUpdate;

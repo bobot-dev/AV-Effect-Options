@@ -2,12 +2,35 @@
 using BepInEx.Configuration;
 using BepInEx.Logging;
 using System;
+using System.Collections.Generic;
 using RoR2;
 
 namespace AVOptions.Configurations
 {
 
-    static class Category
+    public enum Category
+    {
+        VFX,
+        SFX,
+        
+        SOTV_VFX,
+        SOTV_SFX,
+        
+        SOTS_VFX,
+        SOTS_SFX,
+        
+        AC_VFX,
+        AC_SFX,
+        
+        HC_VFX,
+        HC_SFX,
+        
+        UNIT_FX,
+        
+        FLICKERING,
+    }
+    
+    /*static class Category
     {
         public static readonly string FLICKERING = "Flickering/Flashing".ToUpper();
         
@@ -25,7 +48,7 @@ namespace AVOptions.Configurations
         
         public static readonly string HC_VFX = "HC VFX";
         public static readonly string HC_SFX = "HC SFX";
-    }
+    }*/
     
     static class Effective
     {
@@ -40,29 +63,42 @@ namespace AVOptions.Configurations
     { 
         protected ConfigEntry<bool> _configEntry;
         protected ManualLogSource _logger;
-        
-        //static readonly RiskOfOptions s_riskOfOptions = RiskOfOptions.Instance;
         string _name;
+        
+        
+        public string settingName;
+        public Category category;
 
-        protected AvConfiguration(ConfigFile configFile, string category, string effective, string key, string description, bool defaultSetting = true, bool needsEffectCatalog = false)
+        public static string GetCategoryString(Category category)
+        {
+            if (category == Category.FLICKERING)
+                return "FLICKERING/FLASHING";
+            
+            
+            return category.ToString().Replace("_", " ");
+        }
+
+        public ConfigEntry<bool> ConfigEntry
+        {
+            get => _configEntry;
+        }
+
+        protected AvConfiguration(ConfigFile configFile, Category category, string effective, string key, string description, bool defaultSetting = true, bool needsEffectCatalog = false)
         {
             _name = $"c.t.a.c.{GetType().Name}";
             _logger = Logger.CreateLogSource(_name);
             try
             {
+                this.category = category;
+                settingName = key;
+                
                 description = $"{description}{effective}";
                 
-                
-                _configEntry = configFile.Bind(category, key, defaultSetting, description);
+                _configEntry = configFile.Bind(GetCategoryString(category), key, defaultSetting, description);
 
 
                 if (needsEffectCatalog)
                 {
-                    if (EffectCatalog.availability.available)
-                    {
-                        
-                    }
-                    
                     _configEntry.SettingChanged += (sender, args) =>
                     {
                         if (EffectCatalog.availability.available)
@@ -82,8 +118,11 @@ namespace AVOptions.Configurations
                     
                     _configEntry.SettingChanged += HandleEvent;
                 }
- 
-                AVOptions.RiskOfOptions.AddOption(_configEntry);
+                
+                AvOptions.configEntries.Add(key, _configEntry);
+                
+                AvOptions.options.Add(new AvOptions.ConfigThing(key, category));
+
                 
                 _logger.LogDebug("Configuration completed.");
             }
@@ -97,5 +136,18 @@ namespace AVOptions.Configurations
         protected abstract void HandleEvent(object x, EventArgs args);
 
         protected abstract void SetBehavior();
+    }
+    
+    public class ConfigurationComp : IComparer<AvConfiguration>
+    {
+        public int Compare(AvConfiguration x, AvConfiguration y)
+        {
+            if (x != null && y != null && x.category.CompareTo(y.category) != 0 && string.Compare(x.ConfigEntry.Definition.Key, y.ConfigEntry.Definition.Key, StringComparison.Ordinal) != 0)
+            {
+                return x.category.CompareTo(y.category);
+            }
+            return 0;
+            
+        }
     }
 }

@@ -6,7 +6,7 @@ using UnityEngine.Rendering.PostProcessing;
 
 namespace AVOptions.Configurations
 {
-  public class GortalConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.BASE_VFX, Effective.NextStage, "Gold Shores Portal", "Gortal is too bright.")
+  public class GortalConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.VFX, Effective.NextStage, "Gold Shores Portal", "Gortal is too bright.")
   {
 
     static float timer = 0f;

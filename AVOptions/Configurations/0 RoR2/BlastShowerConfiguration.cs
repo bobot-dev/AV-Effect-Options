@@ -7,7 +7,7 @@ using UnityEngine.AddressableAssets;
 
 namespace AVOptions.Configurations
 {
-    public class BlastShowerConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.BASE_VFX, Effective.Immediately, "Blast Shower", "Enables Blast Shower's effects.")
+    public class BlastShowerConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.VFX, Effective.Immediately, "Blast Shower", "Enables Blast Shower's effects.")
     {
         static Transform s_cleanseTransform;
         static EffectComponent s_effectComponent;

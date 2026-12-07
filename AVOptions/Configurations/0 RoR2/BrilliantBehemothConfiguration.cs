@@ -9,7 +9,7 @@ using UnityEngine.AddressableAssets;
 
 namespace AVOptions.Configurations
 {
-    public class BrilliantBehemothConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.BASE_VFX, Effective.Immediately, "Brilliant Behemoth", "Behemoth explosion.")
+    public class BrilliantBehemothConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.VFX, Effective.Immediately, "Brilliant Behemoth", "Behemoth explosion.")
     {
         protected override void HandleEvent(object x, EventArgs args)
         {
@@ -22,21 +22,15 @@ namespace AVOptions.Configurations
         }
         void GlobalEventManagerOnOnHitAllProcess(ILContext il)
         {
-            
             var c = new ILCursor(il);
             var label = c.DefineLabel();
-            
+
+
             if (!c.TryGotoNext(MoveType.After, 
                     x => x.MatchLdsfld(typeof(RoR2.RoR2Content.Items), nameof(RoR2.RoR2Content.Items.Behemoth)),
-                    x => x.MatchCallOrCallvirt<RoR2.Inventory>(nameof(RoR2.Inventory.GetItemCountEffective))
-                ))
-            {
-                _logger.LogWarning("BrilliantBehemothConfiguration.GlobalEventManagerOnOnHitAllProcess GetItemCountEffective(Behemoth) TryGotoNext failed");
-                return;
-            }
-            
-
-            if (!c.TryGotoNext(MoveType.Before, 
+                    x => x.MatchCallOrCallvirt<RoR2.Inventory>(nameof(RoR2.Inventory.GetItemCountEffective))) ||
+                
+                !c.TryGotoNext(MoveType.Before, 
                     x => x.MatchLdstr("Prefabs/Effects/OmniEffect/OmniExplosionVFXQuick"),
                     x => x.MatchCallOrCallvirt(typeof(RoR2.LegacyResourcesAPI), nameof(RoR2.LegacyResourcesAPI.Load))
                 ))

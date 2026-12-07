@@ -27,14 +27,16 @@ namespace AVOptions.Configurations
         
         void DreadFogControllerOnUpdatePostProcessing(DreadFogController.orig_UpdatePostProcessing orig, RoR2.DreadFogController self, bool isInDanger)
         {
+            orig(self, isInDanger);
+            
             if (self.safeVolume)
             {
-                self.safeVolume.enabled = _configEntry.Value;
+                self.safeVolume.enabled = _configEntry.Value && self.enabled;
             }
             
             if (self.dangerVolume)
             {
-                self.dangerVolume.enabled = _configEntry.Value;
+                self.dangerVolume.enabled = _configEntry.Value && self.enabled;
             }
         }
     }

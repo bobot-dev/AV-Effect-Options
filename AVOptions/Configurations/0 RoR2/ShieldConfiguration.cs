@@ -11,7 +11,7 @@ using UnityEngine.AddressableAssets;
 
 namespace AVOptions.Configurations
 {
-    public class ShieldConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.BASE_VFX, Effective.NextActivation, "Shield Overlay", "Enables Shield overlay.")
+    public class ShieldConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.VFX, Effective.NextActivation, "Shield Overlay", "Enables Shield overlay.")
     {
         protected override void HandleEvent(object x, EventArgs args) { }
 

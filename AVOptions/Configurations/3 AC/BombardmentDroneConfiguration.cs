@@ -10,7 +10,7 @@ using ILCursor = MonoMod.Cil.ILCursor;
 
 namespace AVOptions.Configurations
 {
-    public class BombardmentDroneConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.UNIT_EFFECTS, Effective.Immediately, "Bombardment Drone Lightning", "Enables Bombardment Drone's lightning effect.")
+    public class BombardmentDroneConfiguration(ConfigFile configFile) : AvConfiguration(configFile, Category.UNIT_FX, Effective.Immediately, "Bombardment Drone Lightning", "Enables Bombardment Drone's lightning effect.")
     {
         protected override void HandleEvent(object x, EventArgs args)
         {
